@@ -62,8 +62,9 @@ public class IafItemRegistry {
             new int[]{3, 7, 5, 2}, 10, SoundEvents.ARMOR_EQUIP_LEATHER, 1F);
     public static CustomToolMaterial SILVER_TOOL_MATERIAL = new CustomToolMaterial("silver", 2, 460, 1.0F, 11.0F,
             18);
-    public static CustomToolMaterial COPPER_TOOL_MATERIAL = new CustomToolMaterial("copper", 2, 300, 0.0F, 0.7F,
-            10);
+    // Between stone and iron, same as vanilla's copper tools: stone mining level, 190 uses, +1 damage, speed 5
+    public static CustomToolMaterial COPPER_TOOL_MATERIAL = new CustomToolMaterial("copper", 1, 190, 1.0F, 5.0F,
+            13);
     public static CustomToolMaterial DRAGONBONE_TOOL_MATERIAL = new CustomToolMaterial("Dragonbone", 3, 1660, 4.0F,
             10.0F, 22);
     public static CustomToolMaterial FIRE_DRAGONBONE_TOOL_MATERIAL = new CustomToolMaterial("FireDragonbone", 3,
