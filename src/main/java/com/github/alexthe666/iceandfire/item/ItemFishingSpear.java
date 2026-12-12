@@ -34,7 +34,8 @@ import org.jetbrains.annotations.NotNull;
 
 /**
  * A weaker trident. Hold right-click and let go to throw it (loyalty, riptide, channeling and impaling work like on
- * a trident). Letting go while looking at water up to 5 blocks away spears a fish instead, as in the 1.12 version.
+ * a trident). Letting go while looking at water up to 5 blocks away spears at a fish instead, as in the 1.12 version:
+ * each try costs durability, catches a fish only some of the time and puts the spear on a short cooldown (config).
  */
 public class ItemFishingSpear extends TridentItem {
     // Trident: 9 melee damage (8 + 1 base), thrown at speed 2.5
@@ -53,15 +54,27 @@ public class ItemFishingSpear extends TridentItem {
         if (!(user instanceof Player player) || this.getUseDuration(stack) - timeLeft < 10) {
             return;
         }
-        // Aimed at water close by: spear a fish (1.12 behaviour) instead of throwing
+        // Aimed at water close by: spear at a fish (1.12 behaviour) instead of throwing
         BlockPos water = findWaterInReach(level, player);
         if (water != null) {
+            boolean caught = false;
             if (!level.isClientSide) {
-                stack.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(user.getUsedItemHand()));
-                Item fish = FISH[level.random.nextInt(FISH.length)];
-                level.addFreshEntity(new ItemEntity(level, water.getX() + 0.5D, water.getY() + 1.5D, water.getZ() + 0.5D, new ItemStack(fish)));
+                // every try costs durability, hit or miss
+                if (IafConfig.fishingSpearCatchDurabilityCost > 0) {
+                    stack.hurtAndBreak(IafConfig.fishingSpearCatchDurabilityCost, player, p -> p.broadcastBreakEvent(user.getUsedItemHand()));
+                }
+                // only some tries catch a fish
+                caught = level.random.nextDouble() < IafConfig.fishingSpearCatchChance;
+                if (caught) {
+                    Item fish = FISH[level.random.nextInt(FISH.length)];
+                    level.addFreshEntity(new ItemEntity(level, water.getX() + 0.5D, water.getY() + 1.5D, water.getZ() + 0.5D, new ItemStack(fish)));
+                }
+                level.playSound(null, player.getX(), player.getY(), player.getZ(), caught ? SoundEvents.TRIDENT_HIT : SoundEvents.PLAYER_SPLASH, SoundSource.PLAYERS, 1.0F, 1.0F);
             }
-            level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.TRIDENT_HIT, SoundSource.PLAYERS, 1.0F, 1.0F);
+            // a short wait before the spear can be used again (spearing or throwing)
+            if (IafConfig.fishingSpearCatchCooldown > 0) {
+                player.getCooldowns().addCooldown(this, IafConfig.fishingSpearCatchCooldown);
+            }
             player.awardStat(Stats.ITEM_USED.get(this));
             return;
         }

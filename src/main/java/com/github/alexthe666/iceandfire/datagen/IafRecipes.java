@@ -62,6 +62,16 @@ public class IafRecipes extends RecipeProvider {
                 .unlockedBy("has_item", has(IafItemRegistry.AMPHITHERE_FEATHER.get()))
                 .save(consumer);
 
+        // Fishing spear: a sapphire tip on two sticks (1.12 snow villagers sold it for sapphires)
+        ShapedRecipeBuilder.shaped(RecipeCategory.COMBAT, IafItemRegistry.FISHING_SPEAR.get())
+                .pattern("  G")
+                .pattern(" S ")
+                .pattern("S  ")
+                .define('G', IafItemRegistry.SAPPHIRE_GEM.get())
+                .define('S', Tags.Items.RODS_WOODEN)
+                .unlockedBy("has_item", has(IafItemRegistry.SAPPHIRE_GEM.get()))
+                .save(consumer);
+
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.CHARCOAL)
                 .pattern("BBB")
                 .pattern("BBB")

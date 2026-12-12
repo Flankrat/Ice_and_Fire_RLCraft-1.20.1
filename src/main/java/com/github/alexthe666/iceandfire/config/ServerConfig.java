@@ -100,6 +100,9 @@ public class ServerConfig {
     public final ForgeConfigSpec.DoubleValue tideTridentUnderwaterDamageMultiplier;
     public final ForgeConfigSpec.DoubleValue fishingSpearThrownDamage;
     public final ForgeConfigSpec.BooleanValue fishingSpearCatchesFish;
+    public final ForgeConfigSpec.IntValue fishingSpearCatchDurabilityCost;
+    public final ForgeConfigSpec.DoubleValue fishingSpearCatchChance;
+    public final ForgeConfigSpec.IntValue fishingSpearCatchCooldown;
     public final ForgeConfigSpec.IntValue bloodedDragonArmorSetEffectCooldown;
     public final ForgeConfigSpec.DoubleValue dragonAttackDamageFire;
     public final ForgeConfigSpec.DoubleValue dragonAttackDamageIce;
@@ -479,6 +482,9 @@ public class ServerConfig {
         this.tideTridentUnderwaterDamageMultiplier = buildDouble(builder, "Tide Trident Underwater Damage Multiplier", "all", 1, 1, 100, "Damage multiplier for a thrown tide trident while it is in water");
         this.fishingSpearThrownDamage = buildDouble(builder, "Fishing Spear Thrown Damage", "all", 5, 1, 1000, "Damage of a thrown fishing spear, before enchantments (a trident does 8)");
         this.fishingSpearCatchesFish = buildBoolean(builder, "Fishing Spear Catches Fish", "all", true, "If true, letting go of a fishing spear while looking at water up to 5 blocks away spears a random fish instead of throwing it");
+        this.fishingSpearCatchDurabilityCost = buildInt(builder, "Fishing Spear Catch Durability Cost", "all", 2, 0, 64, "Durability a fishing spear loses each time it spears at water, whether it catches a fish or not");
+        this.fishingSpearCatchChance = buildDouble(builder, "Fishing Spear Catch Chance", "all", 0.5, 0, 1, "Chance that spearing at water catches a fish (0.5 = half the tries)");
+        this.fishingSpearCatchCooldown = buildInt(builder, "Fishing Spear Catch Cooldown", "all", 40, 0, 1200, "Ticks before the fishing spear can be used again after spearing at water (20 ticks = 1 second)");
         this.bloodedDragonArmorSetEffectCooldown = buildInt(builder, "Blooded Dragon Armor Set Effect Cooldown", "all", 0, 0, 100000, "Ticks between blooded armor strike-backs (0 = no cooldown). Shared by all worn blooded pieces; the cooldown shows on the worn chestplate");
         this.dragonWeaponFireAbility = buildBoolean(builder, "Dragon Bone Fire Abilities", "all", true, "True if the dragon bone fire sword ignites attackers.");
         this.dragonWeaponIceAbility = buildBoolean(builder, "Dragon Bone Ice Abilities", "all", true, "True if the dragon bone ice sword freezes attackers.");
