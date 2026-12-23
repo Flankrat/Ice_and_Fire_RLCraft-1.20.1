@@ -150,6 +150,7 @@ public class IafConfig {
     public static boolean generateGraveyards = true;
     public static double ghostMaxHealth = 30;
     public static double ghostAttackStrength = 3;
+    public static boolean graveyardSoilUsedUp = true;
     public static boolean ghostsFromPlayerDeaths = true;
 
     public static int dragonPathfindingThreads = 3;
@@ -391,6 +392,7 @@ public class IafConfig {
             generateGraveyards = ConfigHolder.SERVER.generateGraveyards.get();
             ghostMaxHealth = ConfigHolder.SERVER.ghostMaxHealth.get();
             ghostAttackStrength = ConfigHolder.SERVER.ghostAttackStrength.get();
+            graveyardSoilUsedUp = ConfigHolder.SERVER.graveyardSoilUsedUp.get();
             ghostsFromPlayerDeaths = ConfigHolder.SERVER.ghostSpawnFromPlayerDeaths.get();
             dragonPathfindingThreads = ConfigHolder.SERVER.dragonPathfindingThreads.get();
             maxDragonPathingNodes = ConfigHolder.SERVER.maxDragonPathingNodes.get();
