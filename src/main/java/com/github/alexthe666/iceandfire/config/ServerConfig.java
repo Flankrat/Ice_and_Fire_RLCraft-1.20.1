@@ -214,6 +214,7 @@ public class ServerConfig {
     public final ForgeConfigSpec.DoubleValue hippocampusSwimSpeedMod;
     public final ForgeConfigSpec.DoubleValue ghostMaxHealth;
     public final ForgeConfigSpec.DoubleValue ghostAttackStrength;
+    public final ForgeConfigSpec.BooleanValue graveyardSoilUsedUp;
     public final ForgeConfigSpec.BooleanValue generateGraveyards;
     public final ForgeConfigSpec.BooleanValue ghostSpawnFromPlayerDeaths;
     public ForgeConfigSpec.IntValue dragonPathfindingThreads;
@@ -462,6 +463,7 @@ public class ServerConfig {
 
         this.ghostMaxHealth = buildDouble(builder, "Ghost Max Health", "all", 30F, 1.0F, 10000.0F, "Maximum ghost health.");
         this.ghostAttackStrength = buildDouble(builder, "Ghost Attack Strength", "all", 3F, 0.0F, 10000.0F, "Maximum ghost attack strength.");
+        this.graveyardSoilUsedUp = buildBoolean(builder, "Graveyard Soil Used Up By Ghosts", "all", true, "Whether graveyard soil turns into coarse dirt once a ghost has risen from it. If false, it keeps spawning ghosts every night");
         this.ghostSpawnFromPlayerDeaths = buildBoolean(builder, "Ghost Spawn from PvP deaths", "all", true, "True if ghosts can rarely spawn from brutal PvP deaths.");
         this.villagerHouseWeight = buildInt(builder, "Villager Scribe House Weight", "all", 5, 0, 10000, "Villager Scribe House generation weight. Lower = lower chance to spawn");
         this.villageAnimalFarmWeight = buildInt(builder, "Village Animal Farm Weight", "all", 5, 0, 10000, "Generation weight of the animal farm (a fenced pen with animals) in villages. 0 = none");

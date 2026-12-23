@@ -1,5 +1,6 @@
 package com.github.alexthe666.iceandfire.block;
 
+import com.github.alexthe666.iceandfire.IafConfig;
 import com.github.alexthe666.iceandfire.entity.EntityGhost;
 import com.github.alexthe666.iceandfire.entity.IafEntityRegistry;
 import net.minecraft.core.BlockPos;
@@ -8,6 +9,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
@@ -48,6 +50,10 @@ public class BlockGraveyardSoil extends Block {
                     }
                     ghost.setAnimation(EntityGhost.ANIMATION_SCARE);
                     ghost.restrictTo(pos, 16);
+                    // One ghost per block, so graveyards and crafted soil can't be farmed
+                    if (IafConfig.graveyardSoilUsedUp) {
+                        worldIn.setBlockAndUpdate(pos, Blocks.COARSE_DIRT.defaultBlockState());
+                    }
                 }
             }
         }
