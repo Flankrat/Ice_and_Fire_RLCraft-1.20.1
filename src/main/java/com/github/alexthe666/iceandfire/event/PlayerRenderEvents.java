@@ -50,6 +50,26 @@ public class PlayerRenderEvents {
             /* Xvareon */UUID.fromString("41f279ac-ddbd-489f-a189-ef2a52a45d13")
     };
 
+    // Personal capes from the 1.12.2 version: who, then the cape and the elytra texture (mostly one 64x32 sheet for both)
+    public Map<UUID, ResourceLocation[]> personalCapes = Map.of(
+            /* Shivaxi */UUID.fromString("cdfccefb-1a2e-4fb8-a3b5-041da27fde61"), personal("cape_shivaxi", "cape_shivaxi"),
+            /* StarArtsy */UUID.fromString("14bba455-affa-46d0-9cf0-806cc0f3d454"), personal("cape_artsy", "cape_artsy"),
+            /* Eclipse */UUID.fromString("7905095f-4e96-43d1-83a0-870265821205"), personal("cape_lightning", "elytra_eclipse"),
+            /* KameiB */UUID.fromString("c0ed3a7c-31bd-4989-bc75-cdd147e7ae8c"), personal("cape_kameib", "cape_kameib"),
+            /* Kotlin_Dev */UUID.fromString("2cda280f-2547-4f0c-88b3-05fa236c4bf4"), personal("cape_kotlin", "cape_kotlin"),
+            /* Meldexun */UUID.fromString("fe29a2f2-aefc-4ad5-a2b9-86ee8bc41a66"), personal("cape_meldexun", "cape_meldexun"),
+            /* NLBlackEagle */UUID.fromString("82da4f98-9835-4744-bcd5-62ba2d5e2df6"), personal("cape_eagle", "cape_eagle"),
+            /* NLBlackHeavenNL */UUID.fromString("ba54bb01-4afa-4543-a877-9642e4c582c9"), personal("cape_heaven", "cape_eagle"),
+            /* rayquazafallout */UUID.fromString("369a3e3f-371c-4ce6-ba44-48c3eb91ce8b"), personal("cape_rayquaza", "cape_rayquaza")
+    );
+
+    private static ResourceLocation[] personal(String cape, String elytra) {
+        return new ResourceLocation[]{
+                new ResourceLocation("iceandfire", "textures/models/misc/" + cape + ".png"),
+                new ResourceLocation("iceandfire", "textures/models/misc/" + elytra + ".png")
+        };
+    }
+
     // PlayerInfo.textureLocations (SRG name), the map vanilla reads cape/elytra textures from
     private static Field textureLocationsField;
     private static boolean textureLocationsChecked;
@@ -61,7 +81,11 @@ public class PlayerRenderEvents {
     public void playerRender(RenderPlayerEvent.Pre event) {
         if (event.getEntity() instanceof AbstractClientPlayer player) {
             UUID uuid = player.getUUID();
-            // Later checks win, same order as before (beta, then red, blue, lightning)
+            // Later checks win, same order as before (personal, beta, then red, blue, lightning)
+            ResourceLocation[] personal = personalCapes.get(uuid);
+            if (personal != null) {
+                setCape(player, personal[0], personal[1]);
+            }
             if (hasBetaCape(uuid)) {
                 setCape(player, betaTex, betaElytraTex);
             }
